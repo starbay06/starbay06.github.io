@@ -4,7 +4,7 @@ window.addEventListener('DOMContentLoaded', () => {
     // 1. Top Scroll Progress Bar & Active Nav Pill
     const progressBar = document.getElementById('scrollProgress');
     const navPills = Array.from(document.querySelectorAll('.header-nav .nav-pill'));
-    const sections = ['discover', 'experience', 'achievements', 'gallery', 'connect']
+    const sections = ['discover', 'projects', 'experience', 'achievements', 'gallery', 'connect']
         .map((id) => document.getElementById(id))
         .filter(Boolean);
 
