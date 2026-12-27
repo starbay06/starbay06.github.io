@@ -11,7 +11,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-        <link href="css/mystyles.css?v=3" rel="stylesheet" />
+        <link href="css/mystyles.css?v=4" rel="stylesheet" />
     </head>
     <body id="page-top">
         <!-- Top Neon Scroll Progress -->
@@ -33,6 +33,7 @@
 
                 <nav class="header-nav" id="headerNav" aria-label="主導覽">
                     <a href="#discover" class="nav-pill active">探索</a>
+                    <a href="#projects" class="nav-pill">專案影片</a>
                     <a href="#experience" class="nav-pill">經歷</a>
                     <a href="#achievements" class="nav-pill">成就</a>
                     <a href="#gallery" class="nav-pill">生活影像</a>
@@ -99,9 +100,9 @@
                         </div>
 
                         <div class="hero-cta-row">
-                            <a href="#feedBar" class="btn-primary-glow">
-                                <i class="fa-solid fa-compass"></i>
-                                開始瀏覽
+                            <a href="#projects" class="btn-primary-glow">
+                                <i class="fa-solid fa-play"></i>
+                                觀看專案影片
                             </a>
                             <a href="#gallery" class="btn-secondary-glass">
                                 <i class="fa-regular fa-images"></i>
@@ -142,6 +143,9 @@
                     <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">
                         <i class="fa-solid fa-border-all"></i> 全部探索
                     </button>
+                    <button type="button" class="filter-tab" data-filter="projects" role="tab" aria-selected="false">
+                        <i class="fa-solid fa-play"></i> 專案影片
+                    </button>
                     <button type="button" class="filter-tab" data-filter="experience" role="tab" aria-selected="false">
                         <i class="fa-solid fa-layer-group"></i> 學習與工作
                     </button>
@@ -162,6 +166,52 @@
                 <p>試試看其他關鍵字，或點下方按鈕恢復顯示全部內容。</p>
                 <button type="button" class="btn-secondary-glass" id="resetFilterBtn">顯示全部內容</button>
             </div>
+
+            <!-- Section 0: Featured Project Video -->
+            <section class="platform-section" id="projects" data-category="projects">
+                <div class="section-header reveal">
+                    <div>
+                        <span class="section-kicker">FEATURED VIDEO // PROJECT SHOWCASE</span>
+                        <h2 class="section-title">專案影片作品</h2>
+                    </div>
+                    <span class="section-count">YouTube 精選影音</span>
+                </div>
+
+                <article class="glass-card spotlight-card video-showcase-card feed-item reveal" data-category="projects" data-keywords="專案影片 影片 專案 YouTube 影像 作品 企劃 團隊 行銷">
+                    <div class="video-frame">
+                        <iframe
+                            src="https://www.youtube.com/embed/yMN0IgPX3C4?rel=0"
+                            title="陳妍臻團隊專案影片"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen
+                            loading="lazy"
+                        ></iframe>
+                    </div>
+                    <div class="video-info">
+                        <div class="card-top-meta">
+                            <span class="badge-pill badge-rose"><i class="fa-brands fa-youtube"></i> 精選專案影片</span>
+                            <span class="date-chip">HD VIDEO</span>
+                        </div>
+                        <h3>團隊專案影片作品</h3>
+                        <p class="card-desc">
+                            我們共同企劃與製作的專案影片，可直接於平台內播放預覽，也歡迎點擊下方按鈕前往 YouTube 觀看完整高畫質版本。
+                        </p>
+                        <div class="mini-tags">
+                            <span>專案企劃</span>
+                            <span>影像敘事</span>
+                            <span>團隊協作</span>
+                            <span>YouTube</span>
+                        </div>
+                        <div class="video-actions">
+                            <a href="https://youtu.be/yMN0IgPX3C4?si=dKoVeRD_907MwpHp" target="_blank" rel="noopener noreferrer" class="btn-primary-glow">
+                                <i class="fa-brands fa-youtube"></i>
+                                前往 YouTube 觀看
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </section>
 
             <!-- Section 1: Experience Bento Grid -->
             <section class="platform-section" id="experience" data-category="experience">
@@ -435,6 +485,6 @@
             <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="下一張">&#10095;</button>
         </div>
 
-        <script src="js/scripts.js?v=3"></script>
+        <script src="js/scripts.js?v=4"></script>
     </body>
 </html>
