@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialFlow AI — 互動式專案簡報</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Inter & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                        },
+                        ocean: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 10px 30px -5px rgba(124, 58, 237, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04)',
+                        card: '0 2px 10px rgba(15, 23, 42, 0.04), 0 12px 28px rgba(124, 58, 237, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f5f3ff 50%, #eff6ff 100%);
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+        /* 投影片轉場動畫 */
+        .slide {
+            display: none;
+            opacity: 0;
+            transform: translateY(12px) scale(0.99);
+            transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        /* 進度條動畫 */
+        #progressBar {
+            transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        /* 條狀圖動畫 */
+        .bar-fill {
+            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        /* 柔和展開細節 */
+        .detail-panel {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
+        }
+        .detail-panel.open {
+            max-height: 220px;
+            opacity: 1;
+            margin-top: 0.75rem;
+        }
+        /* 隱藏捲軸但保留滾動 */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- 頂部進度條與控制列 -->
+    <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-slate-200/70">
+        <!-- 進度條 -->
+        <div class="w-full h-1 bg-slate-100">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-brand-600 to-ocean-600" style="width: 12.5%;"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="goToSlide(0)">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-600 to-ocean-600 text-white flex items-center justify-center shadow-sm">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </div>
+                <span class="font-bold text-slate-900 tracking-tight text-sm sm:text-base">SocialFlow AI</span>
+                <span class="hidden sm:inline-block text-xs px-2 py-0.5 rounded-full bg-brand-100 text-brand-700 font-semibold">2026 專案簡報</span>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <span id="slideCounter" class="text-xs sm:text-sm font-semibold text-slate-500 tabular-nums">1 / 8</span>
+                <button id="fullscreenBtn" onclick="toggleFullscreen()" class="p-2 rounded-lg hover:bg-slate-100 text-slate-600 transition" title="切換全螢幕">
+                    <i data-lucide="maximize" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 簡報主要畫布 -->
+    <main class="flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-8">
+        <div class="w-full max-w-6xl min-h-[540px] sm:min-h-[600px] bg-white rounded-3xl shadow-soft border border-slate-200/70 p-6 sm:p-10 lg:p-12 flex flex-col justify-center relative overflow-hidden">
+
+            <!-- ================= Slide 1: Cover Slide ================= -->
+            <section class="slide active flex-col items-center justify-center text-center h-full relative" data-slide="0">
+                <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-brand-100/60 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-ocean-100/60 blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-3xl mx-auto">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 border border-brand-200/70 text-brand-700 text-xs sm:text-sm font-semibold mb-6">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i> 2026 專案簡報
+                    </div>
+                    <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 mb-4">
+                        <span class="bg-gradient-to-r from-brand-700 via-brand-500 to-ocean-600 bg-clip-text text-transparent">SocialFlow AI</span>
+                    </h1>
+                    <p class="text-lg sm:text-2xl font-bold text-slate-700 mb-3">
+                        「讓每一篇好內容，都準時出現在對的地方。」
+                    </p>
+                    <p class="text-sm sm:text-base text-slate-500 mb-8 max-w-xl mx-auto leading-relaxed">
+                        跨平台（FB / IG / Threads）AI 社群排程管理平台企劃與原型展示
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-ocean-50 text-ocean-700 text-xs font-semibold border border-ocean-100">Facebook</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-fuchsia-50 text-fuchsia-700 text-xs font-semibold border border-fuchsia-100">Instagram</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-semibold border border-slate-200">Threads</span>
+                    </div>
+                    <button onclick="nextSlide()" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-brand-600 to-ocean-600 hover:from-brand-700 hover:to-ocean-700 text-white font-semibold text-base shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5">
+                        開始簡報 <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                    <p class="text-xs text-slate-400 mt-6">提示：可使用鍵盤 ← / → 方向鍵切換投影片</p>
+                </div>
+            </section>
+
+            <!-- ================= Slide 2: Pain Points ================= -->
+            <section class="slide flex-col justify-center h-full w-full" data-slide="1">
+                <div class="mb-6 sm:mb-8">
+                    <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Slide 02・為什麼要做？</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">社群小編的三大核心痛點</h2>
+                    <p class="text-sm text-slate-500 mt-2">點擊下方任一張卡片，查看痛點細節與現況觀察。</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Pain 1 -->
+                    <div onclick="togglePainCard(0)" class="pain-card cursor-pointer bg-slate-50/70 hover:bg-white rounded-2xl border border-slate-200/80 hover:border-brand-300 p-6 shadow-card transition flex flex-col">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center mb-4">
+                            <i data-lucide="layers" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">多平台切換耗時</h3>
+                        <p class="text-xs text-brand-600 font-semibold flex items-center gap-1">點擊展開詳情 <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i></p>
+                        <div id="pain-0" class="detail-panel open text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 pt-3">
+                            每天在 FB、IG、Threads 不同後台間重複貼上、調整格式與追蹤狀態，消耗大量行政時間，更容易漏發或排錯時間。
+                        </div>
+                    </div>
+
+                    <!-- Pain 2 -->
+                    <div onclick="togglePainCard(1)" class="pain-card cursor-pointer bg-slate-50/70 hover:bg-white rounded-2xl border border-slate-200/80 hover:border-ocean-300 p-6 shadow-card transition flex flex-col">
+                        <div class="w-12 h-12 rounded-2xl bg-ocean-100 text-ocean-700 flex items-center justify-center mb-4">
+                            <i data-lucide="link-2-off" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">Threads 官方排程斷層</h3>
+                        <p class="text-xs text-ocean-600 font-semibold flex items-center gap-1">點擊展開詳情 <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i></p>
+                        <div id="pain-1" class="detail-panel text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 pt-3">
+                            Meta Business Suite 雖可管理 FB 與 IG，但 Threads 缺少跨帳號統一排程總表與報表匯出，經營者只能手動逐篇處理。
+                        </div>
+                    </div>
+
+                    <!-- Pain 3 -->
+                    <div onclick="togglePainCard(2)" class="pain-card cursor-pointer bg-slate-50/70 hover:bg-white rounded-2xl border border-slate-200/80 hover:border-brand-300 p-6 shadow-card transition flex flex-col">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center mb-4">
+                            <i data-lucide="globe" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">國外工具英文與美金門檻</h3>
+                        <p class="text-xs text-purple-600 font-semibold flex items-center gap-1">點擊展開詳情 <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i></p>
+                        <div id="pain-2" class="detail-panel text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 pt-3">
+                            Buffer、Hootsuite 等工具多為英文介面並以美金計費，對台灣微型店家與兼職小編來說上手門檻高、成本負擔重。
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= Slide 3: Market Feasibility & TA ================= -->
+            <section class="slide flex-col justify-center h-full w-full" data-slide="2">
+                <div class="mb-6">
+                    <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Slide 03・市場可行性與目標對象</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">台灣主流社群規模與 TA 定位</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- 左側：條狀圖 -->
+                    <div class="lg:col-span-7 bg-slate-50/80 rounded-2xl border border-slate-200/80 p-6 space-y-5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-slate-800">台灣平台活躍用戶參考（概估）</h3>
+                            <span class="text-xs text-slate-400">2026 數位報告</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-sm font-semibold mb-1.5">
+                                    <span class="text-slate-700">Facebook</span>
+                                    <span class="text-ocean-600">約 1,730 萬人</span>
+                                </div>
+                                <div class="w-full h-7 bg-slate-200/70 rounded-xl overflow-hidden">
+                                    <div class="bar-fill h-full bg-gradient-to-r from-ocean-500 to-ocean-600 rounded-xl" data-width="100%" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-sm font-semibold mb-1.5">
+                                    <span class="text-slate-700">Instagram</span>
+                                    <span class="text-brand-600">約 1,220 萬人</span>
+                                </div>
+                                <div class="w-full h-7 bg-slate-200/70 rounded-xl overflow-hidden">
+                                    <div class="bar-fill h-full bg-gradient-to-r from-brand-500 to-fuchsia-500 rounded-xl" data-width="70.5%" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-sm font-semibold mb-1.5">
+                                    <span class="text-slate-700">Threads</span>
+                                    <span class="text-slate-800">約 665 萬人</span>
+                                </div>
+                                <div class="w-full h-7 bg-slate-200/70 rounded-xl overflow-hidden">
+                                    <div class="bar-fill h-full bg-gradient-to-r from-slate-800 to-slate-600 rounded-xl" data-width="38.4%" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 pt-2 border-t border-slate-200/70">
+                            結論：切入「繁體中文在地化」與「FB + IG + Threads 跨平台整合」，可行性高且能避開國外大廠全功能競爭。
+                        </p>
+                    </div>
+
+                    <!-- 右側：可點擊 TA 卡片 -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div onclick="selectTA(0)" id="ta-0" class="cursor-pointer p-5 rounded-2xl border-2 border-brand-500 bg-brand-50/50 transition">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center">
+                                    <i data-lucide="store" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="font-bold text-slate-900">微型商家與實體店家</h3>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                一人身兼多職（如健身房、球館、選物店），需要直覺好上手的排程工具，穩定維持每週貼文曝光。
+                            </p>
+                        </div>
+
+                        <div onclick="selectTA(1)" id="ta-1" class="cursor-pointer p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-ocean-300 transition">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-10 h-10 rounded-xl bg-ocean-100 text-ocean-700 flex items-center justify-center">
+                                    <i data-lucide="user-check" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="font-bold text-slate-900">兼職小編與代操行銷人員</h3>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                同時管理多個品牌帳號，需要清晰的月曆排程總覽與 AI 文案加速，並能快速向客戶回報進度。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= Slide 4: Product Overview ================= -->
+            <section class="slide flex-col justify-center h-full w-full" data-slide="3">
+                <div class="mb-5">
+                    <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Slide 04・產品核心功能總覽</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">一條龍社群排程管理體驗</h2>
+                </div>
+
+                <!-- 分頁按鈕 -->
+                <div class="flex flex-wrap gap-2 mb-5" id="moduleTabs">
+                    <button onclick="switchModule(0)" class="mod-tab px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-sm transition flex items-center gap-1.5">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4"></i> 總覽首頁
+                    </button>
+                    <button onclick="switchModule(1)" class="mod-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition flex items-center gap-1.5">
+                        <i data-lucide="calendar-days" class="w-4 h-4"></i> 社群行事曆
+                    </button>
+                    <button onclick="switchModule(2)" class="mod-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition flex items-center gap-1.5">
+                        <i data-lucide="file-text" class="w-4 h-4"></i> 貼文管理
+                    </button>
+                    <button onclick="switchModule(3)" class="mod-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition flex items-center gap-1.5">
+                        <i data-lucide="wand-2" class="w-4 h-4"></i> AI 文案助手
+                    </button>
+                </div>
+
+                <!-- 迷你介面預覽框 -->
+                <div id="modulePreview" class="bg-slate-50 rounded-2xl border border-slate-200/80 p-5 sm:p-6 min-h-[260px] flex flex-col justify-center">
+                    <!-- 由 JS 動態渲染 -->
+                </div>
+            </section>
+
+            <!-- ================= Slide 5: UX & Design Highlights ================= -->
+            <section class="slide flex-col justify-center h-full w-full" data-slide="4">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Slide 05・介面與操作體驗亮點</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">從擁擠到清爽的設計進化</h2>
+                    </div>
+                    <!-- Before / After 切換 -->
+                    <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200/70 self-start">
+                        <button onclick="toggleUxView('before')" id="uxBtnBefore" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-500 transition">舊版對比</button>
+                        <button onclick="toggleUxView('after')" id="uxBtnAfter" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-brand-700 shadow-sm transition">新版亮點 ✨</button>
+                    </div>
+                </div>
+
+                <div id="uxCompareBox" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- 由 JS 動態渲染 -->
+                </div>
+            </section>
+
+            <!-- ================= Slide 6: Interactive AI Copy Demo ================= -->
+            <section class="slide flex-col justify-center h-full w-full" data-slide="5">
+                <div class="mb-5">
+                    <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Slide 06・互動體驗</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">一篇內容，自動改寫三平台語氣</h2>
+                    <p class="text-sm text-slate-500 mt-1">直接點擊下方主題與平台標籤，體驗不同社群的語氣轉換效果。</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- 左側主題選擇 -->
+                    <div class="lg:col-span-4 space-y-3">
+                        <div class="text-xs font-bold text-slate-400 uppercase mb-1">1. 選擇核心主題</div>
+                        <button onclick="selectDemoTopic(0)" id="topicBtn0" class="w-full text-left p-4 rounded-2xl border-2 border-brand-500 bg-brand-50/60 transition">
+                            <div class="font-bold text-slate-900 text-sm">🥊 拳擊體驗課開跑</div>
+                            <div class="text-xs text-slate-500 mt-1">新手 7 天體驗 $299，送手綁帶</div>
+                        </button>
+                        <button onclick="selectDemoTopic(1)" id="topicBtn1" class="w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-brand-300 transition">
+                            <div class="font-bold text-slate-900 text-sm">🎁 歲末禮盒優惠</div>
+                            <div class="text-xs text-slate-500 mt-1">滿千折百、早鳥免運限量預購</div>
+                        </button>
+                    </div>
+
+                    <!-- 右側平台切換與輸出 -->
+                    <div class="lg:col-span-8 bg-slate-50 rounded-2xl border border-slate-200/80 p-5 flex flex-col">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/70 mb-4">
+                            <span class="text-xs font-bold text-slate-400 uppercase">2. 切換平台預覽</span>
+                            <div class="flex gap-1.5" id="demoPlatformTabs">
+                                <button onclick="selectDemoPlatform('Facebook')" class="dp-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-ocean-600 text-white transition">Facebook</button>
+                                <button onclick="selectDemoPlatform('Instagram')" class="dp-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 transition">Instagram</button>
+                                <button onclick="selectDemoPlatform('Threads')" class="dp-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 transition">Threads</button>
+                            </div>
+                        </div>
+                        <div id="demoOutput" class="bg-white rounded-xl border border-slate-200/70 p-5 text-sm text-slate-700 leading-relaxed whitespace-pre-line flex-1 shadow-xs">
+                            <!-- JS 動態更新 -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= Slide 7: Roadmap ================= -->
+            <section class="slide flex-col justify-center h-full w-full" data-slide="6">
+                <div class="mb-6">
+                    <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Slide 07・開發進度與未來規劃</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">兩階段開發藍圖</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Phase 1 -->
+                    <div class="bg-brand-50/50 rounded-2xl border border-brand-200 p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-brand-600 text-white text-xs font-bold">Phase 1・已完成</span>
+                            <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">可操作前端原型</h3>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-brand-600 mt-0.5 shrink-0"></i><span>完成 <strong>8 大功能模組</strong>（首頁、行事曆、貼文、AI 助手、素材、帳號、分析、設定）</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-brand-600 mt-0.5 shrink-0"></i><span><strong>RWD 響應式介面</strong>，支援電腦、平板與手機操作</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-brand-600 mt-0.5 shrink-0"></i><span>內建 <strong>localStorage 本機儲存</strong>，重新整理不遺失資料</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-brand-600 mt-0.5 shrink-0"></i><span>提供完整示範資料與圖表，免註冊即可直接體驗</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Phase 2 -->
+                    <div class="bg-ocean-50/50 rounded-2xl border border-ocean-200 p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-ocean-600 text-white text-xs font-bold">Phase 2・下一步</span>
+                            <i data-lucide="rocket" class="w-6 h-6 text-ocean-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">API 串接與雲端化</h3>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5"><i data-lucide="arrow-right-circle" class="w-4 h-4 text-ocean-600 mt-0.5 shrink-0"></i><span>串接 <strong>AI API</strong>（Gemini / OpenAI），實現真實一鍵改寫文案</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="arrow-right-circle" class="w-4 h-4 text-ocean-600 mt-0.5 shrink-0"></i><span>串接 <strong>Meta / Threads 官方 API</strong>，支援授權與自動排程發布</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="arrow-right-circle" class="w-4 h-4 text-ocean-600 mt-0.5 shrink-0"></i><span>導入<strong>雲端資料庫</strong>，支援多裝置即時同步</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="arrow-right-circle" class="w-4 h-4 text-ocean-600 mt-0.5 shrink-0"></i><span>新增<strong>一鍵匯出排程表與成效報表（PDF）</strong>功能</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= Slide 8: Growth Strategy & Q&A ================= -->
+            <section class="slide flex-col justify-center h-full w-full" data-slide="7">
+                <div class="mb-6">
+                    <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Slide 08・提升使用率與總結</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">留存成長策略</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200/80 p-5">
+                        <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center mb-3">
+                            <i data-lucide="repeat" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 mb-1.5">一鍵改寫三平台語氣</h3>
+                        <p class="text-sm text-slate-600">消除重複發文的行政勞動，讓工具真正融入每天的社群工作流。</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200/80 p-5">
+                        <div class="w-10 h-10 rounded-xl bg-ocean-100 text-ocean-700 flex items-center justify-center mb-3">
+                            <i data-lucide="brain" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 mb-1.5">品牌語氣記憶庫</h3>
+                        <p class="text-sm text-slate-600">學習過往高互動貼文口吻，消除制式 AI 感，保留品牌真實溫度。</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200/80 p-5">
+                        <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-3">
+                            <i data-lucide="file-down" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 mb-1.5">免註冊體驗與報表匯出</h3>
+                        <p class="text-sm text-slate-600">降低初次試用門檻，並讓接案小編能直接用它向客戶回報進度。</p>
+                    </div>
+                </div>
+
+                <!-- Closing Q&A -->
+                <div class="bg-gradient-to-r from-brand-600 to-ocean-600 rounded-2xl p-6 sm:p-7 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-soft">
+                    <div>
+                        <h3 class="text-2xl font-extrabold mb-1">感謝聆聽・Q&amp;A</h3>
+                        <p class="text-sm text-white/85">歡迎針對 SocialFlow AI 的介面設計、功能規劃或 API 串接交流討論！</p>
+                    </div>
+                    <button onclick="goToSlide(0)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white text-brand-700 hover:bg-brand-50 font-semibold text-sm shadow-sm transition shrink-0">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i> 回到封面
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- 底部導覽列 -->
+    <footer class="sticky bottom-0 z-30 bg-white/80 backdrop-blur-md border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <button id="prevBtn" onclick="prevSlide()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i> <span class="hidden sm:inline">上一頁</span>
+            </button>
+
+            <!-- 圓點指示器 -->
+            <div id="dotsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1"></div>
+
+            <button id="nextBtn" onclick="nextSlide()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition">
+                <span class="hidden sm:inline">下一頁</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        /* ---------- 簡報狀態 ---------- */
+        const totalSlides = 8;
+        let currentSlide = 0;
+
+        /* ---------- 功能預覽資料 (Slide 4) ---------- */
+        const moduleData = [
+            {
+                title: '總覽首頁 Dashboard',
+                desc: '一屏掌握本月排程總數、待發布、已發布與草稿數量，並提供近期排程快速入口。',
+                html: `
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/70"><div class="text-[11px] text-slate-400">本月總數</div><div class="text-xl font-bold text-slate-900">12</div></div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/70"><div class="text-[11px] text-slate-400">待發布</div><div class="text-xl font-bold text-ocean-600">5</div></div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/70"><div class="text-[11px] text-slate-400">已發布</div><div class="text-xl font-bold text-emerald-600">4</div></div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/70"><div class="text-[11px] text-slate-400">草稿</div><div class="text-xl font-bold text-brand-600">3</div></div>
+                    </div>
+                    <div class="bg-white rounded-xl border border-slate-200/70 p-3.5 flex items-center justify-between text-xs">
+                        <span class="font-semibold text-slate-700">📌 下一篇：拳擊體驗課開跑（12/28 18:00）</span>
+                        <span class="px-2 py-0.5 rounded-full bg-brand-100 text-brand-700 font-semibold">待發布</span>
+                    </div>
+                `
+            },
+            {
+                title: '社群行事曆 Calendar',
+                desc: '支援月曆與週曆切換，以不同顏色區分 FB / IG / Threads 貼文，點擊日期即可新增排程。',
+                html: `
+                    <div class="grid grid-cols-7 gap-2 text-center text-xs">
+                        ${['日','一','二','三','四','五','六'].map(d => `<div class="font-bold text-slate-400">週${d}</div>`).join('')}
+                        <div class="bg-white p-2 rounded-lg border border-slate-200/70 h-16 text-left"><span class="text-slate-400">27</span><div class="mt-1 px-1 py-0.5 rounded bg-ocean-100 text-ocean-700 text-[10px] truncate">FB 貼文</div></div>
+                        <div class="bg-white p-2 rounded-lg border border-slate-200/70 h-16 text-left"><span class="text-slate-400">28</span><div class="mt-1 px-1 py-0.5 rounded bg-fuchsia-100 text-fuchsia-700 text-[10px] truncate">IG 輪播</div></div>
+                        <div class="bg-white p-2 rounded-lg border border-slate-200/70 h-16 text-left"><span class="text-slate-400">29</span></div>
+                        <div class="bg-white p-2 rounded-lg border border-slate-200/70 h-16 text-left"><span class="text-slate-400">30</span><div class="mt-1 px-1 py-0.5 rounded bg-slate-200 text-slate-800 text-[10px] truncate">Threads</div></div>
+                        <div class="bg-white p-2 rounded-lg border border-slate-200/70 h-16 text-left"><span class="text-slate-400">31</span></div>
+                        <div class="bg-white p-2 rounded-lg border border-slate-200/70 h-16 text-left"><span class="text-slate-400">1</span></div>
+                        <div class="bg-white p-2 rounded-lg border border-slate-200/70 h-16 text-left"><span class="text-slate-400">2</span></div>
+                    </div>
+                `
+            },
+            {
+                title: '貼文管理 Post Manager',
+                desc: '集中管理草稿、待審核、待發布與已發布狀態，提供搜尋、篩選、複製與即時平台預覽。',
+                html: `
+                    <div class="space-y-2.5">
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/70 flex items-center justify-between text-xs">
+                            <div><span class="font-bold text-slate-800">歲末禮盒優惠開跑</span><span class="text-slate-400 ml-2">FB / IG</span></div>
+                            <span class="px-2 py-0.5 rounded-full bg-brand-100 text-brand-700 font-semibold">待發布</span>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/70 flex items-center justify-between text-xs">
+                            <div><span class="font-bold text-slate-800">下班後你最愛哪種運動？</span><span class="text-slate-400 ml-2">Threads</span></div>
+                            <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">草稿</span>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/70 flex items-center justify-between text-xs">
+                            <div><span class="font-bold text-slate-800">學員三個月減重心得</span><span class="text-slate-400 ml-2">FB / IG</span></div>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold">已發布</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: 'AI 文案助手 AI Writer',
+                desc: '輸入商品特色、目標客群並選擇 5 種文案風格，一鍵產出標題、內文、Hashtag 與行動呼籲。',
+                html: `
+                    <div class="bg-white p-4 rounded-xl border border-brand-200/70 space-y-2 text-xs">
+                        <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-brand-100 text-brand-700 font-bold">活潑型</span><span class="text-slate-400">AI 產生預覽</span></div>
+                        <div class="font-bold text-slate-900 text-sm">壓力大？來打一場拳擊把煩惱擊飛 🥊</div>
+                        <div class="text-slate-600 leading-relaxed">45 分鐘高效燃脂課程，零基礎也能跟上節奏！本週體驗只要 $299，再贈手綁帶一對。</div>
+                        <div class="text-brand-600 font-semibold">#拳擊有氧 #下班運動 #新手體驗</div>
+                    </div>
+                `
+            }
+        ];
+
+        /* ---------- AI 改寫示範資料 (Slide 6) ---------- */
+        const demoTopics = [
+            {
+                Facebook: `【新手限定】燃脂拳擊 7 天體驗方案正式開跑 🥊\n\n想開始規律運動，卻不知道哪種課程最適合自己嗎？\n我們的「拳擊有氧入門體驗」專為忙碌的上班族設計：\n\n✅ 45 分鐘高效燃脂，釋放整天壓力\n✅ 零基礎友善，教練手把手指導動作\n✅ 限時體驗價只要 $299，再贈手綁帶一對\n\n點擊下方連結立即預約本週時段！\n#拳擊有氧 #運動生活 #新手體驗 #板橋健身`,
+                Instagram: `壓力大？來揮幾拳把煩惱通通擊飛 🥊✨\n\n45 分鐘高效燃脂＋音樂節奏，零基礎也能超有成就感！\n本週限定「新手體驗週」只要 $299，再送手綁帶一對 🔥\n\n私訊我們「拳擊體驗」立刻領取優惠 👇\n\n#拳擊有氧 #燃脂 #舒壓運動 #健身日記 #OOTD`,
+                Threads: `認真問，下班後如果只有 45 分鐘可以發洩壓力\n你會去慢跑還是打拳擊？\n\n我們這週有新手體驗 $299 還送手綁帶\n有沒有人想一起來揮幾拳流個汗 🤣\n留言「+1」我傳時段給你！`
+            },
+            {
+                Facebook: `【歲末感謝祭】精選限定禮盒・限時滿千折百 🎁\n\n感謝一年來的支持與陪伴，我們特別推出年度限量「歲末暖心禮盒」。\n無論是送給辛苦的自己，或是重要的親友與合作夥伴，都是最體面的心意。\n\n🎉 活動期間全館消費滿 $1,000 現折 $100\n🎉 早鳥預購再享全館免運優惠\n\n數量有限，售完為止，立即前往選購！\n#歲末禮盒 #感謝祭 #早鳥優惠 #送禮推薦`,
+                Instagram: `把一整年的感謝，裝進這份暖心禮盒裡 🎁💜\n\n質感包裝 × 限量發售，現在早鳥預購直接免運\n全館滿 $1,000 再折 $100 ✨\n\n點擊主頁連結搶先預購，錯過要等明年囉！\n\n#歲末禮盒 #質感生活 #交換禮物 #限時優惠`,
+                Threads: `年末送禮選擇障礙發作了沒？🙋‍♀️\n幫你們整理好了，今年最不用動腦的體面禮盒就在這\n早鳥免運＋滿千折百，自己偷留一盒好像也很合理（？）`
+            }
+        ];
+        let currentDemoTopic = 0;
+        let currentDemoPlatform = 'Facebook';
+
+        /* ---------- 核心導覽函式 ---------- */
+        function goToSlide(index) {
+            if (index < 0 || index >= totalSlides) return;
+            const slides = document.querySelectorAll('.slide');
+            slides[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+
+            // 更新進度條與計數
+            document.getElementById('progressBar').style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+            document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+
+            // 更新圓點
+            document.querySelectorAll('.slide-dot').forEach((dot, i) => {
+                dot.className = i === currentSlide
+                    ? 'slide-dot w-7 h-2.5 rounded-full bg-brand-600 transition-all cursor-pointer'
+                    : 'slide-dot w-2.5 h-2.5 rounded-full bg-slate-300 hover:bg-brand-300 transition-all cursor-pointer';
+            });
+
+            // 進入第 3 頁時觸發條狀圖動畫
+            if (currentSlide === 2) {
+                setTimeout(() => {
+                    document.querySelectorAll('.bar-fill').forEach(bar => {
+                        bar.style.width = bar.dataset.width;
+                    });
+                }, 120);
+            }
+        }
+
+        function nextSlide() { goToSlide(currentSlide + 1); }
+        function prevSlide() { goToSlide(currentSlide - 1); }
+
+        function initDots() {
+            const c = document.getElementById('dotsContainer');
+            c.innerHTML = Array.from({ length: totalSlides }, (_, i) =>
+                `<div onclick="goToSlide(${i})" class="slide-dot ${i === 0 ? 'w-7 h-2.5 bg-brand-600' : 'w-2.5 h-2.5 bg-slate-300'} rounded-full transition-all cursor-pointer" title="第 ${i + 1} 頁"></div>`
+            ).join('');
+        }
+
+        /* ---------- 全螢幕切換 ---------- */
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        /* ---------- Slide 2: 痛點展開 ---------- */
+        function togglePainCard(idx) {
+            const el = document.getElementById(`pain-${idx}`);
+            el.classList.toggle('open');
+        }
+
+        /* ---------- Slide 3: TA 選擇 ---------- */
+        function selectTA(idx) {
+            const t0 = document.getElementById('ta-0');
+            const t1 = document.getElementById('ta-1');
+            if (idx === 0) {
+                t0.className = 'cursor-pointer p-5 rounded-2xl border-2 border-brand-500 bg-brand-50/50 transition';
+                t1.className = 'cursor-pointer p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-ocean-300 transition';
+            } else {
+                t1.className = 'cursor-pointer p-5 rounded-2xl border-2 border-ocean-500 bg-ocean-50/50 transition';
+                t0.className = 'cursor-pointer p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-brand-300 transition';
+            }
+        }
+
+        /* ---------- Slide 4: 模組切換 ---------- */
+        function switchModule(idx) {
+            const tabs = document.querySelectorAll('#moduleTabs .mod-tab');
+            tabs.forEach((t, i) => {
+                t.className = i === idx
+                    ? 'mod-tab px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-sm transition flex items-center gap-1.5'
+                    : 'mod-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition flex items-center gap-1.5';
+            });
+            const m = moduleData[idx];
+            document.getElementById('modulePreview').innerHTML = `
+                <div class="mb-4">
+                    <h3 class="text-lg font-bold text-slate-900">${m.title}</h3>
+                    <p class="text-sm text-slate-500 mt-0.5">${m.desc}</p>
+                </div>
+                ${m.html}
+            `;
+        }
+
+        /* ---------- Slide 5: UX 改版前後對比 ---------- */
+        function toggleUxView(mode) {
+            const btnB = document.getElementById('uxBtnBefore');
+            const btnA = document.getElementById('uxBtnAfter');
+            const box = document.getElementById('uxCompareBox');
+
+            if (mode === 'before') {
+                btnB.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-rose-600 shadow-sm transition';
+                btnA.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-500 transition';
+                box.innerHTML = `
+                    <div class="lg:col-span-7 bg-rose-50/40 rounded-2xl border-2 border-dashed border-rose-200 p-5 space-y-3">
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 text-xs text-slate-400">巨大的歡迎卡片＋重複出現的兩個按鈕（太佔版面高度）</div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 text-xs text-slate-400">大張統計卡 + 多餘副標</div>
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 text-xs text-slate-400">大張統計卡 + 多餘副標</div>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 text-xs text-slate-400">過長清單一直往下延伸，使用者需要不斷滾動...</div>
+                    </div>
+                    <div class="lg:col-span-5 space-y-3">
+                        <span class="inline-block px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">舊版問題</span>
+                        <h3 class="text-xl font-bold text-slate-900">資訊擁擠、重複按鈕</h3>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li>• 頂部與歡迎卡重複出現相同按鈕</li>
+                            <li>• 卡片內距過大、資訊密度失衡</li>
+                            <li>• 首頁塞入太多清單，增加閱讀疲勞</li>
+                        </ul>
+                    </div>
+                `;
+            } else {
+                btnA.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-brand-700 shadow-sm transition';
+                btnB.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-500 transition';
+                box.innerHTML = `
+                    <div class="lg:col-span-7 bg-brand-50/40 rounded-2xl border-2 border-brand-200 p-5 space-y-3">
+                        <div class="flex items-center justify-between text-xs bg-white px-4 py-2.5 rounded-xl border border-brand-100 font-semibold text-slate-700">
+                            <span>午安，陳妍臻・今日有 3 篇待發布</span>
+                            <span class="text-brand-600">單行摘要</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2">
+                            <div class="bg-white p-3 rounded-xl border border-slate-200 text-center"><div class="text-lg font-bold text-slate-900">12</div><div class="text-[10px] text-slate-400">總數</div></div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200 text-center"><div class="text-lg font-bold text-ocean-600">5</div><div class="text-[10px] text-slate-400">待發布</div></div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200 text-center"><div class="text-lg font-bold text-emerald-600">4</div><div class="text-[10px] text-slate-400">已發布</div></div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200 text-center"><div class="text-lg font-bold text-brand-600">3</div><div class="text-[10px] text-slate-400">草稿</div></div>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 text-xs text-slate-600 flex justify-between">
+                            <span>只顯示接下來 3 筆重點排程</span>
+                            <span class="text-brand-600 font-semibold">完整行事曆 →</span>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 space-y-3">
+                        <span class="inline-block px-2.5 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-bold">新版亮點</span>
+                        <h3 class="text-xl font-bold text-slate-900">極簡留白、單行摘要</h3>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li>• 移除重複按鈕，保留右上角主要操作</li>
+                            <li>• 數據改為扁平緊湊指標列，一眼看完重點</li>
+                            <li>• 長清單回歸專屬分頁，一屏完成決策</li>
+                        </ul>
+                    </div>
+                `;
+            }
+        }
+
+        /* ---------- Slide 6: AI 改寫互動 ---------- */
+        function selectDemoTopic(idx) {
+            currentDemoTopic = idx;
+            document.getElementById('topicBtn0').className = idx === 0
+                ? 'w-full text-left p-4 rounded-2xl border-2 border-brand-500 bg-brand-50/60 transition'
+                : 'w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-brand-300 transition';
+            document.getElementById('topicBtn1').className = idx === 1
+                ? 'w-full text-left p-4 rounded-2xl border-2 border-brand-500 bg-brand-50/60 transition'
+                : 'w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-brand-300 transition';
+            renderDemoOutput();
+        }
+
+        function selectDemoPlatform(platform) {
+            currentDemoPlatform = platform;
+            document.querySelectorAll('#demoPlatformTabs .dp-tab').forEach(btn => {
+                const active = btn.textContent === platform;
+                const activeColor = platform === 'Facebook' ? 'bg-ocean-600 text-white' : platform === 'Instagram' ? 'bg-fuchsia-600 text-white' : 'bg-slate-900 text-white';
+                btn.className = active
+                    ? `dp-tab px-3 py-1.5 rounded-lg text-xs font-bold transition ${activeColor}`
+                    : 'dp-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 transition';
+            });
+            renderDemoOutput();
+        }
+
+        function renderDemoOutput() {
+            document.getElementById('demoOutput').textContent = demoTopics[currentDemoTopic][currentDemoPlatform];
+        }
+
+        /* ---------- 鍵盤方向鍵支援 ---------- */
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+
+        /* ---------- 初始化 ---------- */
+        document.addEventListener('DOMContentLoaded', () => {
+            initDots();
+            switchModule(0);
+            toggleUxView('after');
+            renderDemoOutput();
+            goToSlide(0);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
