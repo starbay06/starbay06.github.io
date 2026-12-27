@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Tw">
+<html lang="zh-TW">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
@@ -9,9 +9,9 @@
         <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
         <!-- Font Awesome icons (free version)-->
         <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
-       <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700" rel="stylesheet" type="text/css" />
         <link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet" type="text/css" />
         <!-- Core theme CSS (includes Bootstrap)-->
@@ -19,13 +19,20 @@
         <link href="css/mystyles.css" rel="stylesheet" />
     </head>
     <body id="page-top">
+        <!-- Scroll Progress Bar -->
+        <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
         <!-- Navigation-->
         <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
             <a class="navbar-brand js-scroll-trigger" href="#page-top">
-                <span class="d-block d-lg-none"></span>
-                <span class="d-none d-lg-block"><img class="img-fluid img-profile rounded-circle mx-auto mb-2" src="assets/img/head.jpg" alt="正妹" /></span>
+                <span class="d-block d-lg-none starbayserif fw-bold">陳妍臻 STARBAY</span>
+                <span class="d-none d-lg-block">
+                    <img class="img-fluid img-profile rounded-circle mx-auto mb-2" src="assets/img/head.jpg" alt="陳妍臻大頭貼" />
+                </span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
             <div class="collapse navbar-collapse" id="navbarResponsive">
                 <ul class="navbar-nav starbayserif">
                     <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#about">關於妍臻</a></li>
@@ -37,156 +44,237 @@
                 </ul>
             </div>
         </nav>
+
         <!-- Page Content-->
         <div class="container-fluid p-0">
             <!-- About-->
             <section class="resume-section" id="about">
                 <div class="resume-section-content" id="home">
-                    <h1 class="mb-0 starbayserif">
+                    <h1 class="mb-2 starbayserif hero-animate">
                         陳妍臻
                         <span class="text-primary">starbay</span>
                     </h1>
-                    <div class="subheading mb-5">
-                       世新大學資訊傳播一年乙班的學生
-                        <a href="mailto:name@email.com">minachen4245@gmail.com</a>
+                    <div class="subheading mb-4 hero-animate hero-delay-1">
+                        世新大學資訊傳播三年乙班的學生 ·
+                        <a href="mailto:minachen4245@gmail.com">minachen4245@gmail.com</a>
                     </div>
-                    <p class="lead mb-5"><div class="starbaydiv">是個活潑又有點瘋的個性，熱愛創意與數位創作，擅長用鏡頭表達故事，期望透過作品引發共鳴與思考，生活中24小時有1/3的時間都在羽球。</div></p>
+                    <div class="starbaydiv lead mb-5 hero-animate hero-delay-2">
+                        個性活潑喜歡運動，喜歡觀察更喜歡幫別人解決問題(在力所能及的範圍)，喜歡做行銷專案、社群經營
+                    </div>
                 </div>
             </section>
             <hr class="m-0" />
-            <!-- Experience-->
+
+            <!-- Education / School -->
             <section class="resume-section" id="school">
                 <div class="resume-section-content">
-                    <h2 class="mb-5">學習經歷</h2>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                        <div class="flex-grow-1">
+                    <h2 class="mb-5 reveal">學習經歷</h2>
+                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5 reveal">
+                        <div class="flex-grow-1 pe-md-4">
                             <h3 class="mb-0">高中</h3>
-                            <div class="subheading mb-3">華江高中 <a href=”https://www.hcsh.tp.edu.tw/“ target="_blank"class="starbaylink"><i class="fa-solid fa-link"></i></a></div>
+                            <div class="subheading mb-3">
+                                華江高中
+                                <a href="https://www.hcsh.tp.edu.tw/" target="_blank" rel="noopener noreferrer" class="starbaylink" aria-label="前往華江高中官網">
+                                    <i class="fa-solid fa-link"></i>
+                                </a>
+                            </div>
                             <div class="starbaydiv">
                                 <h4>羽球社社長、畢籌會活動長</h4>
-                                <p class="w-50 ">華江高中期間參加校慶、畢業旅行舞蹈表演，籌辦畢業典禮的活動、參與畢業歌曲MV拍攝</p>
+                                <p class="mb-0">華江高中期間參加校慶、畢業旅行舞蹈表演，籌辦畢業典禮的活動、參與畢業歌曲MV拍攝</p>
                             </div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">09,2018 - 06,2021</span></div>
+                        <div class="flex-shrink-0"><span class="text-primary date-badge">09,2018 - 06,2021</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                        <div class="flex-grow-1">
+
+                    <div class="d-flex flex-column flex-md-row justify-content-between mb-4 reveal reveal-delay-1">
+                        <div class="flex-grow-1 pe-md-4">
                             <h3 class="mb-0">大學</h3>
-                            <div class="subheading mb-3">世新大學 <a href="https://www.shu.edu.tw/" target="_blank"class="starbaylink"><i class="fa-solid fa-link"></i></a></div>
+                            <div class="subheading mb-3">
+                                世新大學
+                                <a href="https://www.shu.edu.tw/" target="_blank" rel="noopener noreferrer" class="starbaylink" aria-label="前往世新大學官網">
+                                    <i class="fa-solid fa-link"></i>
+                                </a>
+                            </div>
                             <div class="starbaydiv">
                                 <h4>資訊傳播系</h4>
-                                <p>具備媒體素養與數位內容製作能力，熟悉影像處理、網頁設計、社群經營</p>
+                                <p class="mb-0">具備媒體素養與數位內容製作能力，熟悉影像處理、網頁設計、社群經營</p>
+                            </div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">09,2021 - 05,2024</span></div>
+                        <div class="flex-shrink-0"><span class="text-primary date-badge">09,2021 - 05,2024</span></div>
                     </div>
                 </div>
             </section>
             <hr class="m-0" />
+
+            <!-- Work -->
             <section class="resume-section" id="work">
                 <div class="resume-section-content">
-                    <h2 class="mb-5">工作經歷</h2>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                        <div class="flex-grow-1">
+                    <h2 class="mb-5 reveal">工作經歷</h2>
+                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5 reveal">
+                        <div class="flex-grow-1 pe-md-4">
                             <h3 class="mb-0">畢籌會活動長</h3>
                             <div class="subheading mb-3">設計畢業典禮流程、確認各廠商給的設備無誤</div>
-                            <ol class="list-group">
+                            <ol class="list-group work-list">
                                 <li class="list-group-item active">活動</li>
                                 <li class="list-group-item">拍攝畢業歌曲MV</li>
                                 <li class="list-group-item">拍攝各處室老師跳舞影片、師長感謝影片</li>
                             </ol>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">04 2024 - 06 2024</span></div>
+                        <div class="flex-shrink-0 mt-3 mt-md-0"><span class="text-primary date-badge">04 2024 - 06 2024</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between">
-                        <div class="flex-grow-1">
+
+                    <div class="d-flex flex-column flex-md-row justify-content-between reveal reveal-delay-1">
+                        <div class="flex-grow-1 pe-md-4">
                             <h3 class="mb-0">寰羽體育用品</h3>
                             <div class="subheading mb-3">每天都在穿線、面對客人奇怪的要求還是要笑得開心。</div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">09 2024 - 現在</span></div>
+                        <div class="flex-shrink-0"><span class="text-primary date-badge">09 2024 - 現在</span></div>
                     </div>
                 </div>
             </section>
             <hr class="m-0" />
+
+            <!-- Rewards / Certifications -->
             <section class="resume-section" id="reward">
                 <div class="resume-section-content">
-                    <h2 class="mb-5">證照檢定</h2>
-                    <div class="subheading mb-3">專業證照</div>
-                    <table class="table table-striped table-hover">
-                        <tr class="table=info"></tr>
-                        <tr>
-                            <th>排序</th>
-                            <th>證照名稱</th>
-                            <th>取得日期</th>
-                        </tr>
-                        <tr>
-                            <th>1</th>
-                            <th>英檢中級</th>
-                            <th>2022/02</th>
-                        </tr>
-                        <tr>
-                            <th>2</th>
-                            <th>華江高中畢業證書</th>
-                            <th>2024/06</th>
-                        </tr>
-                        <tr>
-                            <th>3</th>
-                            <th>世新盃羽球比賽</th>
-                            <th>2025/04</th>
-                        </tr>
-                    </table>
-                    <div class="card-group">
-                        <div class="card">
-                          <a href="assets/img/8.JPG"target="_blank"><img src="assets/img/8.JPG" class="starbaycard" alt="英文"></a>
-                          <div class="card-body">
-                            <h5 class="card-title">英檢中級</h5>
-                            <p class="card-text">兩個禮拜寫了20回練習卷</p>
-                          </div>
+                    <h2 class="mb-5 reveal">證照檢定</h2>
+                    <div class="subheading mb-3 reveal">專業證照</div>
+                    <div class="table-responsive reveal mb-4">
+                        <table class="table table-striped table-hover starbay-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">排序</th>
+                                    <th scope="col">證照名稱</th>
+                                    <th scope="col">取得日期</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>英檢中級</td>
+                                    <td>2022/02</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>華江高中畢業證書</td>
+                                    <td>2024/06</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>世新盃羽球比賽</td>
+                                    <td>2025/04</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="reward-grid">
+                        <div class="card starbay-card reveal">
+                            <a href="assets/img/8.JPG" class="lightbox-trigger card-img-wrap" data-caption="英檢中級 — 兩個禮拜寫了20回練習卷">
+                                <img src="assets/img/8.JPG" class="starbaycard" alt="英檢中級" />
+                            </a>
+                            <div class="card-body">
+                                <h5 class="card-title">英檢中級</h5>
+                                <p class="card-text">兩個禮拜寫了20回練習卷</p>
+                            </div>
                         </div>
-                        <div class="card">
-                          <a href="assets/img/11.jpg"target="_blank"><img src="assets/img/11.jpg" class="starbaycard" alt="學校"></a>
-                          <div class="card-body">
-                            <h5 class="card-title">高中畢業證書</h5>
-                            <p class="card-text">花了點小錢，賺了點學分</p>
-                          </div>
+
+                        <div class="card starbay-card reveal reveal-delay-1">
+                            <a href="assets/img/11.jpg" class="lightbox-trigger card-img-wrap" data-caption="高中畢業證書 — 花了點小錢，賺了點學分">
+                                <img src="assets/img/11.jpg" class="starbaycard" alt="高中畢業證書" />
+                            </a>
+                            <div class="card-body">
+                                <h5 class="card-title">高中畢業證書</h5>
+                                <p class="card-text">花了點小錢，賺了點學分</p>
+                            </div>
                         </div>
-                        <div class="card">
-                          <a href="assets/img/7.JPG"target="_blank"><img src="assets/img/7.JPG" class="starbaycard" alt="羽球"></a>
-                          <div class="card-body"></div>
-                            <h5 class="card-title">世新盃羽球比賽</h5>
-                            <p class="card-text">四小時打了七場比賽，賺了1400，值了</p>
-                          </div>
+
+                        <div class="card starbay-card reveal reveal-delay-2">
+                            <a href="assets/img/7.JPG" class="lightbox-trigger card-img-wrap" data-caption="世新盃羽球比賽 — 四小時打了七場比賽，賺了1400，值了">
+                                <img src="assets/img/7.JPG" class="starbaycard" alt="世新盃羽球比賽" />
+                            </a>
+                            <div class="card-body">
+                                <h5 class="card-title">世新盃羽球比賽</h5>
+                                <p class="card-text">四小時打了七場比賽，賺了1400，值了</p>
+                            </div>
                         </div>
-                      </div>
+                    </div>
                 </div>
             </section>
             <hr class="m-0" />
+
+            <!-- Life Gallery -->
             <section class="resume-section" id="interests">
                 <div class="resume-section-content">
-                    <h2 class="mb-5">記錄生活</h2>
-                   <a href="assets/img/03.JPG"target="blank"><img src="assets/img/03.JPG"alt="🪵"width="30%" class="starbaycrop"></a>
-                   <a href="assets/img/05.JPG"target="blank"><img src="assets/img/05.JPG"alt="🪵"width="30%" class="starbaycrop"></a>
-                   <a href="assets/img/06.JPG"target="blank"><img src="assets/img/06.JPG"alt="🪵"width="30%" class="starbaycrop"></a>
-                   <a href="assets/img/1.JPG"target="blank"><img src="assets/img/1.JPG"alt="這我"width="30%" class="starbaycrop"></a>
-                   <a href="assets/img/2.JPG"target="blank"><img src="assets/img/2.JPG"alt="這我"width="30%" class="starbaycrop"></a>
-                   <a href="assets/img/4.JPG"target="blank"><img src="assets/img/4.JPG"alt="這我"width="30%" class="starbaycrop"></a>
+                    <h2 class="mb-5 reveal">記錄生活</h2>
+                    <div class="gallery-grid">
+                        <a href="assets/img/03.JPG" class="gallery-item lightbox-trigger reveal" data-caption="記錄生活 1">
+                            <img src="assets/img/03.JPG" alt="記錄生活照片 1" class="starbaycrop" />
+                            <span class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <a href="assets/img/05.JPG" class="gallery-item lightbox-trigger reveal reveal-delay-1" data-caption="記錄生活 2">
+                            <img src="assets/img/05.JPG" alt="記錄生活照片 2" class="starbaycrop" />
+                            <span class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <a href="assets/img/06.JPG" class="gallery-item lightbox-trigger reveal reveal-delay-2" data-caption="記錄生活 3">
+                            <img src="assets/img/06.JPG" alt="記錄生活照片 3" class="starbaycrop" />
+                            <span class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <a href="assets/img/1.JPG" class="gallery-item lightbox-trigger reveal" data-caption="記錄生活 4">
+                            <img src="assets/img/1.JPG" alt="記錄生活照片 4" class="starbaycrop" />
+                            <span class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <a href="assets/img/2.JPG" class="gallery-item lightbox-trigger reveal reveal-delay-1" data-caption="記錄生活 5">
+                            <img src="assets/img/2.JPG" alt="記錄生活照片 5" class="starbaycrop" />
+                            <span class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <a href="assets/img/4.JPG" class="gallery-item lightbox-trigger reveal reveal-delay-2" data-caption="記錄生活 6">
+                            <img src="assets/img/4.JPG" alt="記錄生活照片 6" class="starbaycrop" />
+                            <span class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </a>
+                    </div>
                 </div>
             </section>
             <hr class="m-0" />
+
+            <!-- Contact -->
             <section class="resume-section" id="contact">
                 <div class="resume-section-content">
-                    <h2 class="mb-6">聯繫方式</h2>
-                    <ul class="fa-ul mb-0">
-                    </ul>
-                    <div class="social-icons mt-5">
-                        <a class="social-icon" href="https://www.instagram.com/star_bay06/"target="blank"><i class="fa-brands fa-instagram"></i></a>
-                        <a class="social-icon" href="https://www.facebook.com/profile.php?id=100026660591167"><i class="fa-brands fa-facebook"></i></a>
-                        <a class="social-icon" href="https://mail.google.com/mail/u/0/#inbox"><i class="fa-solid fa-envelope"></i></a>
-                        <a class="social-icon" href="https://www.threads.com/@star_bay06"><i class="fa-solid fa-at"></i></a>
+                    <h2 class="mb-4 mb-6 reveal">聯繫方式</h2>
+                    <div class="social-icons mt-4 reveal reveal-delay-1">
+                        <a class="social-icon" href="https://www.instagram.com/star_bay06/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a class="social-icon" href="https://www.facebook.com/profile.php?id=100026660591167" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook"></i>
+                        </a>
+                        <a class="social-icon" href="mailto:minachen4245@gmail.com" aria-label="寄信給陳妍臻">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                        <a class="social-icon" href="https://www.threads.com/@star_bay06" target="_blank" rel="noopener noreferrer" aria-label="Threads">
+                            <i class="fa-solid fa-at"></i>
+                        </a>
                     </div>
-                    <div class="social-icons mt-5"><a href="#home">back to top</a></div>
+                    <div class="mt-5 reveal reveal-delay-2">
+                        <a href="#page-top" class="back-to-top-btn">
+                            <i class="fa-solid fa-arrow-up me-2"></i>回到頂部 Back to Top
+                        </a>
+                    </div>
                 </div>
             </section>
         </div>
+
+        <!-- Lightbox Modal -->
+        <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="照片檢視器" hidden>
+            <button class="lightbox-close" id="lightboxClose" aria-label="關閉照片">&times;</button>
+            <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="上一張">&#10094;</button>
+            <div class="lightbox-content">
+                <img id="lightboxImg" src="" alt="" />
+                <p id="lightboxCaption" class="lightbox-caption"></p>
+            </div>
+            <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="下一張">&#10095;</button>
+        </div>
+
         <!-- Bootstrap core JS-->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <!-- Core theme JS-->
